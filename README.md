@@ -613,6 +613,12 @@ has to happen at a time you will not be there for.
 
 *Use it when:* you run several workstreams and want one point of contact. You start it by name.
 
+#### [think-deeper](skills/T-delegation-and-work-orders/think-deeper/) — raise the standard before work starts
+
+- **Deeper, not bigger:** keeps the requested goal and deliverable unchanged.
+- **Evidence first:** checks source material, methods, tools, an outside check and the assumptions the request relies on.
+- **Owner approval:** shows the rewritten request and waits for approval when it proposes changes.
+
 ### R · Retrospective & Improvement
 
 *The team looks back at its own work and turns lessons into rules and better practice.*
