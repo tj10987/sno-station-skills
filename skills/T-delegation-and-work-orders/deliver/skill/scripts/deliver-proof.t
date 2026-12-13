@@ -42,6 +42,16 @@ status="$(cd -- "$root/empty-repo" && run)"
 [[ "$(run unknown)" == 2 ]] || fail 'unknown verb exits 2'
 ok 'no arguments and unknown verb have distinct exit contracts'
 
+status="$(run --help)"
+[[ "$status" == 0 && -s "$root/out" && ! -s "$root/err" ]] || fail 'long help exits 0 and writes usage to stdout'
+cp -- "$root/out" "$root/long-help"
+status="$(run -h)"
+[[ "$status" == 0 && ! -s "$root/err" ]] || fail 'short help exits 0 and writes no stderr'
+cmp -s -- "$root/long-help" "$root/out" || fail 'short and long help differ'
+status="$(run -h extra)"
+[[ "$status" == 2 && ! -s "$root/out" && -s "$root/err" ]] || fail 'short help with extra arguments stays invalid'
+ok 'short and long help have equivalent exit and output contracts'
+
 charter pass
 cp -- "$root/pass/work.md" "$root/pass/before"
 status="$(run run "$root/pass/work.md" 1 -- bash -c 'printf "visible output\n"')"
